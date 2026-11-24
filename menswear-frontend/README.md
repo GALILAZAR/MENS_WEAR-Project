@@ -12,6 +12,6 @@ Start reading at src/App.jsx. The pages folder contains the catalog and bag scre
 
 The default preview uses twenty bundled clothing products across four collections and three fictional premium labels. Filter by collection, brand, or category, pick a size, add items to your bag, and change quantities. Checkout becomes available when the backend is connected.
 
-The bundled catalog is for preview mode. When `VITE_USE_API=true`, product and stock data come from PostgreSQL instead.
+The bundled catalog is used for preview during development by default. In production, the frontend uses the API by default; set `VITE_USE_API=false` to force preview mode or `VITE_USE_API=true` to use the API during development.
 
-To use the full project's Express server later, run it on port 4000, create a .env.local file beside package.json with VITE_USE_API=true, then restart Vite. PostgreSQL credentials belong only in the backend configuration.
+In production, API requests go to `https://mens-wear-qpt6.vercel.app`. During development, requests use Vite's proxy to the local Express server on port 4000. Set `VITE_API_BASE_URL` to override the backend origin. To use the API locally, create a `.env.local` file beside `package.json` with `VITE_USE_API=true`, then restart Vite. PostgreSQL credentials belong only in the backend configuration.

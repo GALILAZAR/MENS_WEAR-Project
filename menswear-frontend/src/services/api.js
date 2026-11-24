@@ -1,5 +1,7 @@
 import products from "../data/products.json";
-export const previewMode = import.meta.env.VITE_USE_API !== "true";
+export const previewMode =
+  import.meta.env.VITE_USE_API === "false" ||
+  (import.meta.env.DEV && import.meta.env.VITE_USE_API !== "true");
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
   (import.meta.env.DEV ? "" : "https://mens-wear-qpt6.vercel.app")
