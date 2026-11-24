@@ -12,13 +12,31 @@ npm run dev      # auto-restarts on file changes (Node 18+)
 npm start
 ```
 
+## Seed the product catalog
+
+The storefront catalog is maintained in `../menswear-frontend/src/data/products.json`.
+To add catalog entries to PostgreSQL without changing existing products, run:
+
+```bash
+npm run seed:catalog
+```
+
+The seed is safe to rerun; existing product and variant IDs are left unchanged.
+Product images are bundled under the Unsplash License; see
+`../menswear-frontend/public/images/SOURCES.md`.
+
 ## Endpoints
 
 | Method | Path | Description |
 |--------|------|-------------|
 | GET | `/api/products` | All products with live stock |
 | POST | `/api/orders` | Place an order (validates & deducts stock) |
+| GET | `/api/orders/mine` | Authenticated user's order history |
+| GET | `/api/auth/me` | Authenticated user's account details |
+| GET | `/api/auth/login-history` | Authenticated user's sign-in history |
 | GET | `/api/health` | Database health check |
+
+The account and history endpoints require a valid Bearer token.
 
 ## Environment variables (`.env`)
 

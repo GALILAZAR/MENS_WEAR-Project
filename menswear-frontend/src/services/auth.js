@@ -27,15 +27,23 @@ export async function apiRegister(name, email, password) {
   return data;
 }
 
-export async function getLoginHistory() {
+async function authenticatedGet(path, errorMessage) {
   const token = getToken();
-  if (!token) return [];
-  const res = await fetch(apiUrl("auth/login-history"), {
+  if (!token) throw new Error("Please sign in to view your account.");
+  const res = await fetch(apiUrl(path), {
     headers: { Authorization: `Bearer ${token}` },
   });
   const data = await res.json();
-  if (!res.ok) throw new Error(data.error || "Failed to fetch login history.");
+  if (!res.ok) throw new Error(data.error || errorMessage);
   return data;
+}
+
+export function getAccountDetails() {
+  return authenticatedGet("auth/me", "Failed to fetch account details.");
+}
+
+export function getOrderHistory() {
+  return authenticatedGet("orders/mine", "Failed to fetch order history.");
 }
 
 export function getStoredUser() {

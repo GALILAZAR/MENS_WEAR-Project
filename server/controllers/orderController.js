@@ -3,6 +3,37 @@ import pool from "../config/db.js";
 
 const JWT_SECRET = process.env.JWT_SECRET || "menswear_dev_secret_change_in_production";
 
+// GET /api/orders/mine
+export async function getMyOrders(req, res, next) {
+  try {
+    const result = await pool.query(
+      `SELECT o.id, o.customer, o.phone, o.address, o.total, o.created_at,
+              COALESCE(
+                json_agg(json_build_object(
+                  'name', p.name,
+                  'colour', p.colour,
+                  'size', v.size,
+                  'quantity', oi.quantity,
+                  'unit_price', oi.unit_price
+                )) FILTER (WHERE oi.order_id IS NOT NULL),
+                '[]'::json
+              ) AS items
+       FROM orders o
+       LEFT JOIN order_items oi ON oi.order_id = o.id
+       LEFT JOIN variants v ON v.id = oi.variant_id
+       LEFT JOIN products p ON p.id = v.product_id
+       WHERE o.user_id = $1
+       GROUP BY o.id
+       ORDER BY o.created_at DESC
+       LIMIT 50`,
+      [req.user.id]
+    );
+    res.json(result.rows);
+  } catch (err) {
+    next(err);
+  }
+}
+
 // POST /api/orders
 export async function createOrder(req, res, next) {
   const { customer, phone, address, items, requestKey } = req.body;

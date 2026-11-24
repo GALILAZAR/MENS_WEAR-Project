@@ -434,5 +434,107 @@
       { "id": 202, "size": "L", "stock": 12 },
       { "id": 203, "size": "XL", "stock": 12 }
     ]
+  },
+  {
+    "id": 21,
+    "name": "Relaxed crew sweatshirt",
+    "category": "Sweatshirts",
+    "brand": "Alder & Ash",
+    "collection": "Core Essentials",
+    "colour": "Ivory",
+    "description": "A soft heavyweight cotton sweatshirt with a relaxed fit and ribbed trims.",
+    "image": "sweatshirt",
+    "price": 2490,
+    "variants": [
+      { "id": 210, "size": "S", "stock": 12 },
+      { "id": 211, "size": "M", "stock": 12 },
+      { "id": 212, "size": "L", "stock": 12 },
+      { "id": 213, "size": "XL", "stock": 12 }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Classic poplin shirt",
+    "category": "Shirts",
+    "brand": "Northline Atelier",
+    "collection": "Modern Tailoring",
+    "colour": "White",
+    "description": "A crisp cotton poplin shirt with a clean collar and a considered regular fit.",
+    "image": "linen-shirt",
+    "price": 2790,
+    "variants": [
+      { "id": 220, "size": "S", "stock": 12 },
+      { "id": 221, "size": "M", "stock": 12 },
+      { "id": 222, "size": "L", "stock": 12 },
+      { "id": 223, "size": "XL", "stock": 12 }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Everyday Oxford shirt",
+    "category": "Shirts",
+    "brand": "Alder & Ash",
+    "collection": "Coastal Reserve",
+    "colour": "Cloud",
+    "description": "A versatile Oxford shirt designed for easy layering through the week.",
+    "image": "oxford",
+    "price": 3190,
+    "variants": [
+      { "id": 230, "size": "S", "stock": 12 },
+      { "id": 231, "size": "M", "stock": 12 },
+      { "id": 232, "size": "L", "stock": 12 },
+      { "id": 233, "size": "XL", "stock": 12 }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Straight-fit dark denim",
+    "category": "Trousers",
+    "brand": "Westward Reserve",
+    "collection": "Field Collection",
+    "colour": "Indigo",
+    "description": "An everyday straight-leg jean in dark indigo denim with subtle contrast stitching.",
+    "image": "denim",
+    "price": 3690,
+    "variants": [
+      { "id": 240, "size": "S", "stock": 12 },
+      { "id": 241, "size": "M", "stock": 12 },
+      { "id": 242, "size": "L", "stock": 12 },
+      { "id": 243, "size": "XL", "stock": 12 }
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Cotton straight chino",
+    "category": "Trousers",
+    "brand": "Northline Atelier",
+    "collection": "Modern Tailoring",
+    "colour": "Charcoal",
+    "description": "A clean straight-leg chino in soft cotton twill for everyday wear.",
+    "image": "chino",
+    "price": 3290,
+    "variants": [
+      { "id": 250, "size": "S", "stock": 12 },
+      { "id": 251, "size": "M", "stock": 12 },
+      { "id": 252, "size": "L", "stock": 12 },
+      { "id": 253, "size": "XL", "stock": 12 }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Rust bomber jacket",
+    "category": "Jackets",
+    "brand": "Westward Reserve",
+    "collection": "Field Collection",
+    "colour": "Rust",
+    "description": "A lightweight zip-front bomber with a clean silhouette and ribbed collar.",
+    "image": "field-jacket",
+    "price": 5790,
+    "variants": [
+      { "id": 260, "size": "S", "stock": 12 },
+      { "id": 261, "size": "M", "stock": 12 },
+      { "id": 262, "size": "L", "stock": 12 },
+      { "id": 263, "size": "XL", "stock": 12 }
+    ]
   }
 ]
