@@ -2,12 +2,15 @@ import pg from "pg";
 
 const { Pool } = pg;
 
+const sslMode = process.env.DB_SSLMODE || process.env.PGSSLMODE;
+
 const pool = new Pool({
-  host: process.env.DB_HOST || "localhost",
-  port: Number(process.env.DB_PORT) || 5432,
-  database: process.env.DB_NAME || "menswear",
-  user: process.env.DB_USER || "postgres",
-  password: process.env.DB_PASSWORD,
+  host: process.env.DB_HOST || process.env.PGHOST || "localhost",
+  port: Number(process.env.DB_PORT || process.env.PGPORT) || 5432,
+  database: process.env.DB_NAME || process.env.PGDATABASE || "menswear",
+  user: process.env.DB_USER || process.env.PGUSER || "postgres",
+  password: process.env.DB_PASSWORD || process.env.PGPASSWORD,
+  ssl: sslMode === "require" ? { rejectUnauthorized: true } : undefined,
 });
 
 pool.on("error", (err) => {
