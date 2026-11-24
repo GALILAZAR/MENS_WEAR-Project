@@ -1,8 +1,8 @@
 // Auth service — login, register, token storage
-const BASE = "/api/auth";
+import { apiUrl } from "./api";
 
 export async function apiLogin(email, password) {
-  const res = await fetch(`${BASE}/login`, {
+  const res = await fetch(apiUrl("auth/login"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password }),
@@ -15,7 +15,7 @@ export async function apiLogin(email, password) {
 }
 
 export async function apiRegister(name, email, password) {
-  const res = await fetch(`${BASE}/register`, {
+  const res = await fetch(apiUrl("auth/register"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name, email, password }),
@@ -30,7 +30,7 @@ export async function apiRegister(name, email, password) {
 export async function getLoginHistory() {
   const token = getToken();
   if (!token) return [];
-  const res = await fetch(`${BASE}/login-history`, {
+  const res = await fetch(apiUrl("auth/login-history"), {
     headers: { Authorization: `Bearer ${token}` },
   });
   const data = await res.json();
