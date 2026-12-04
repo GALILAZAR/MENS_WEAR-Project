@@ -6,7 +6,7 @@ const databaseUrl = process.env.DATABASE_URL;
 
 if (!databaseUrl) {
   throw new Error(
-    "DATABASE_URL is required. Copy backend/.env.example to backend/.env.",
+    "DATABASE_URL is required. From the backend directory, copy .env.example to .env and set DATABASE_URL.",
   );
 }
 

@@ -6,11 +6,15 @@ Express + PostgreSQL backend for the **Loom & Field** menswear storefront.
 
 ```bash
 cd backend
+cp .env.example .env
 npm install
 npm run dev      # auto-restarts on file changes (Node 18+)
 # or
 npm start
 ```
+
+Set `DATABASE_URL` and `JWT_SECRET` in `.env` before starting the API.
+Keep real credentials in `.env`; do not put them in `.env.example`.
 
 ## Seed the product catalog
 
