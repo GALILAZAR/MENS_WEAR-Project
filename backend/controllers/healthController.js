@@ -4,7 +4,7 @@ import pool from "../config/db.js";
 export async function healthCheck(req, res) {
   try {
     await pool.query("SELECT 1");
-    res.json({ status: "ok", database: process.env.DB_NAME });
+    res.json({ status: "ok", database: "connected" });
   } catch {
     res.status(503).json({ status: "error", message: "Database unreachable." });
   }

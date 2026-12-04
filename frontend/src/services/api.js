@@ -24,8 +24,11 @@ export async function request(path, options) {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
   const response = await fetch(apiUrl(path), { ...options, headers });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "Request failed.");
+  const contentType = response.headers.get("content-type") || "";
+  const data = contentType.includes("application/json")
+    ? await response.json()
+    : null;
+  if (!response.ok) throw new Error(data?.error || "Request failed.");
   return data;
 }
 export const money = (amount) =>

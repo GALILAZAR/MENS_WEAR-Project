@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
 
-const JWT_SECRET = process.env.JWT_SECRET || "menswear_dev_secret_change_in_production";
+const JWT_SECRET =
+  process.env.JWT_SECRET || "menswear-development-secret-change-in-production";
 
 // Verifies the Bearer token and attaches req.user
 export function authenticate(req, res, next) {

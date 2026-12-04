@@ -5,7 +5,7 @@ Express + PostgreSQL backend for the **Loom & Field** menswear storefront.
 ## Setup
 
 ```bash
-cd server
+cd backend
 npm install
 npm run dev      # auto-restarts on file changes (Node 18+)
 # or
@@ -14,7 +14,7 @@ npm start
 
 ## Seed the product catalog
 
-The storefront catalog is maintained in `../menswear-frontend/src/data/products.json`.
+The storefront catalog is maintained in `../frontend/src/data/products.json`.
 To add catalog entries to PostgreSQL without changing existing products, run:
 
 ```bash
@@ -23,7 +23,7 @@ npm run seed:catalog
 
 The seed is safe to rerun; existing product and variant IDs are left unchanged.
 Product images are bundled under the Unsplash License; see
-`../menswear-frontend/public/images/SOURCES.md`.
+`../frontend/public/images/SOURCES.md`.
 
 ## Endpoints
 
@@ -41,11 +41,9 @@ The account and history endpoints require a valid Bearer token.
 ## Environment variables (`.env`)
 
 ```
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=menswear
-DB_USER=postgres
-DB_PASSWORD=your_password
+DATABASE_URL=postgresql://postgres:your_password@localhost:5432/menswear
 PORT=4000
+JWT_SECRET=your-long-random-secret
+CORS_ORIGIN=http://localhost:5173
 ```
 

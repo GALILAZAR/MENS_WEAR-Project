@@ -1,5 +1,5 @@
 {
-  "name": "menswear-server",
+  "name": "@loom-and-field/backend",
   "version": "1.0.0",
   "description": "Express API for Loom & Field menswear store",
   "type": "module",

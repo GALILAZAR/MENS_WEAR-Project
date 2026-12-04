@@ -1,4 +1,3 @@
-// Simple request logger middleware
 export function requestLogger(req, res, next) {
   const start = Date.now();
   res.on("finish", () => {

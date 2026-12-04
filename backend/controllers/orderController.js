@@ -1,7 +1,8 @@
 import jwt from "jsonwebtoken";
 import pool from "../config/db.js";
 
-const JWT_SECRET = process.env.JWT_SECRET || "menswear_dev_secret_change_in_production";
+const JWT_SECRET =
+  process.env.JWT_SECRET || "menswear-development-secret-change-in-production";
 
 // GET /api/orders/mine
 export async function getMyOrders(req, res, next) {

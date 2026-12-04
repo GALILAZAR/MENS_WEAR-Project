@@ -7,7 +7,7 @@ import pool from "../config/db.js";
 const serverDirectory = dirname(fileURLToPath(import.meta.url));
 const catalogPath = resolve(
   serverDirectory,
-  "../../menswear-frontend/src/data/products.json",
+  "../../frontend/src/data/products.json",
 );
 const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
 const productsToSeed = catalog.filter((product) => product.id > 6);
